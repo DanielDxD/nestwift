@@ -31,7 +31,10 @@ let server = HTTPServer(
 let signals = SignalBox(server: server)
 signals.install()
 
-fputs("SpikeHello listening on http://127.0.0.1:\(port)/hello\n", stderr)
+// STDERR_FILENO is a constant; C `stderr` is shared mutable state and fails Swift 6.
+"SpikeHello listening on http://127.0.0.1:\(port)/hello\n".withCString { line in
+    _ = write(STDERR_FILENO, line, strlen(line))
+}
 
 try await server.run()
 
