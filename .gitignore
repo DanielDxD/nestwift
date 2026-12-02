@@ -1,0 +1,11 @@
+.build/
+.swiftpm/
+*.xcodeproj
+xcuserdata/
+.DS_Store
+Benchmarks/.build/
+Benchmarks/competitors/*/.build/
+Benchmarks/.swiftpm/
+*.pyc
+__pycache__/
+/tmp/
